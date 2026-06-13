@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>No YouTube Recommendations Options</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="options-shell">
+      <header>
+        <p class="eyebrow">Extension settings</p>
+        <h1>No YouTube Recommendations</h1>
+      </header>
+
+      <section class="settings-card" aria-label="Settings">
+        <label class="setting">
+          <input id="enabled" type="checkbox">
+          <span>
+            <strong>Enable blocking</strong>
+            <small>Turn the extension on or off without uninstalling it.</small>
+          </span>
+        </label>
+
+        <label class="setting">
+          <input id="hideHome" type="checkbox">
+          <span>
+            <strong>Hide home feed</strong>
+            <small>Blocks recommendations on the YouTube home page.</small>
+          </span>
+        </label>
+
+        <label class="setting">
+          <input id="hideWatchNext" type="checkbox">
+          <span>
+            <strong>Hide watch-page recommendations</strong>
+            <small>Blocks the right-side “Up next” list on videos.</small>
+          </span>
+        </label>
+
+        <label class="setting">
+          <input id="hideEndScreens" type="checkbox">
+          <span>
+            <strong>Hide end screens and autoplay prompts</strong>
+            <small>Blocks end cards and tries to switch autoplay off.</small>
+          </span>
+        </label>
+
+        <label class="setting">
+          <input id="hideShorts" type="checkbox">
+          <span>
+            <strong>Hide Shorts recommendations</strong>
+            <small>Blocks Shorts shelves and Shorts items in mixed feeds.</small>
+          </span>
+        </label>
+
+        <label class="setting">
+          <input id="hideComments" type="checkbox">
+          <span>
+            <strong>Hide comments</strong>
+            <small>Optional extra focus setting. Off by default.</small>
+          </span>
+        </label>
+
+        <label class="setting">
+          <input id="showPlaceholders" type="checkbox">
+          <span>
+            <strong>Show blocked notices</strong>
+            <small>Shows a compact message where major recommendation areas were hidden.</small>
+          </span>
+        </label>
+      </section>
+
+      <div class="actions">
+        <button id="save" type="button">Save</button>
+        <button id="reset" type="button">Reset defaults</button>
+        <span id="status" role="status" aria-live="polite"></span>
+      </div>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>

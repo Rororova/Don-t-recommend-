@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>No YouTube Recommendations</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Focus mode</p>
+          <h1>No YouTube Recommendations</h1>
+        </div>
+        <label class="switch" title="Enable extension">
+          <input id="enabled" type="checkbox">
+          <span></span>
+        </label>
+      </header>
+
+      <section class="panel">
+        <label class="row">
+          <span>
+            <strong>Home feed</strong>
+            <small>Hide the main YouTube recommendation grid.</small>
+          </span>
+          <input id="hideHome" type="checkbox">
+        </label>
+
+        <label class="row">
+          <span>
+            <strong>Up next</strong>
+            <small>Hide watch-page sidebar recommendations.</small>
+          </span>
+          <input id="hideWatchNext" type="checkbox">
+        </label>
+
+        <label class="row">
+          <span>
+            <strong>End screens</strong>
+            <small>Hide autoplay and end-card suggestions.</small>
+          </span>
+          <input id="hideEndScreens" type="checkbox">
+        </label>
+
+        <label class="row">
+          <span>
+            <strong>Shorts</strong>
+            <small>Hide Shorts shelves and Shorts items.</small>
+          </span>
+          <input id="hideShorts" type="checkbox">
+        </label>
+      </section>
+
+      <footer class="footer">
+        <button id="strict" type="button">Strict defaults</button>
+        <a href="options.html" target="_blank">Options</a>
+      </footer>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
