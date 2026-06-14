@@ -15,9 +15,13 @@
   };
 
   let settings = { ...DEFAULT_SETTINGS };
-  let scheduled = false;
+  let scheduleTimer = null;
   let observer = null;
   const guardedVideos = new WeakSet();
+  let autoplayGuardKey = "";
+  let autoplayAttempts = 0;
+  let autoplayClicked = false;
+  let lastAutoplayAttemptAt = 0;
 
   const css = `
     html[data-ynr-enabled="true"][data-ynr-hide-home="true"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
@@ -103,7 +107,11 @@
   }
 
   function setRootAttribute(name, enabled) {
-    document.documentElement.setAttribute(`data-ynr-${name}`, String(Boolean(enabled)));
+    const attr = `data-ynr-${name}`;
+    const value = String(Boolean(enabled));
+    if (document.documentElement.getAttribute(attr) !== value) {
+      document.documentElement.setAttribute(attr, value);
+    }
   }
 
   function applyAttributes() {
@@ -124,9 +132,15 @@
 
   function notice(id, title, body) {
     const node = document.createElement("div");
+    const titleNode = document.createElement("strong");
+    const bodyNode = document.createElement("span");
+
     node.className = "ynr-notice";
     node.setAttribute(NOTICE_ATTR, id);
-    node.innerHTML = `<strong>${title}</strong><span>${body}</span>`;
+    titleNode.textContent = title;
+    bodyNode.textContent = body;
+    node.append(titleNode, bodyNode);
+
     return node;
   }
 
@@ -164,6 +178,22 @@
   function disableAutoplayButton() {
     if (!settings.enabled || !settings.hideEndScreens) return;
 
+    const key = new URLSearchParams(window.location.search).get("v") || window.location.pathname;
+    if (key !== autoplayGuardKey) {
+      autoplayGuardKey = key;
+      autoplayAttempts = 0;
+      autoplayClicked = false;
+      lastAutoplayAttemptAt = 0;
+    }
+
+    if (autoplayClicked || autoplayAttempts >= 8) return;
+
+    const now = Date.now();
+    if (now - lastAutoplayAttemptAt < 750) return;
+
+    autoplayAttempts += 1;
+    lastAutoplayAttemptAt = now;
+
     const candidates = [
       ".ytp-autonav-toggle-button[aria-checked='true']",
       "button[aria-label*='Autoplay is on']",
@@ -171,7 +201,10 @@
     ];
 
     const button = candidates.map((selector) => document.querySelector(selector)).find(Boolean);
-    if (button) button.click();
+    if (button) {
+      button.click();
+      autoplayClicked = true;
+    }
   }
 
   function guardVideo(video) {
@@ -213,7 +246,6 @@
   }
 
   function apply() {
-    scheduled = false;
     insertStyle();
     applyAttributes();
     disableAutoplayButton();
@@ -222,9 +254,11 @@
   }
 
   function scheduleApply() {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(apply);
+    if (scheduleTimer) return;
+    scheduleTimer = window.setTimeout(() => {
+      scheduleTimer = null;
+      apply();
+    }, 120);
   }
 
   function startObserver() {
